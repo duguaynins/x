@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="auto">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KanColle Master Data Explorer</title>
+<title translate="no">KanColle</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
 
@@ -138,7 +139,7 @@ tr:hover {
 
 <!-- Header -->
 <header class="box">
-    <h1>KANCOLLE MASTER DATA EXPLORER</h1>
+    <h1>KANCODE</h1>
 </header>
 
 <!-- System Status & Count -->
@@ -274,7 +275,12 @@ function renderMaster() {
         return `<tr>
             <td>${s.api_id}</td>
             <td>${s.api_sortno || "-"}</td>
-            <td><strong>${escapeHtml(s.api_name)}</strong></td>
+            <!--td><strong>${escapeHtml(s.api_name)}</strong></td!-->
+            <td>
+                <a href="https://www.google.com/search?q=kancolle-${encodeURIComponent(s.api_name)}" target="_blank" rel="noopener noreferrer">
+                    <strong>${escapeHtml(s.api_name)}</strong>
+                </a>
+            </td>
             <td>${escapeHtml(s.api_yomi)}</td>
             <td>${s.api_stype}</td>
             <td>${s.api_afterlv || "-"}</td>
